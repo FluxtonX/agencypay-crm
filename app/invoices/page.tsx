@@ -82,7 +82,7 @@ export default function InvoicesPage() {
 
         {/* Footer info */}
         <div className="mt-8 text-center text-xs text-slate-400 pb-4">
-          @ 2024 - AgencyPay UI Demo - Built for Speed & Scale
+          @ 2024 - AgncyPay UI Demo - Built for Speed & Scale
         </div>
       </div>
     </div>

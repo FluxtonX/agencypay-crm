@@ -88,7 +88,7 @@ export default function InvoiceTable({ invoices, loading }: InvoiceTableProps) {
                   <td className="px-4 py-3">
                     <StatusBadge
                       status={inv.status}
-                      label={inv.status === 'Paid' ? 'Paid with agncypay' : undefined}
+                      label={inv.status === 'Paid' ? 'Pay with agncypay' : undefined}
                     />
                   </td>
                   <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{inv.type}</td>
