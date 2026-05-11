@@ -42,7 +42,7 @@ export default function Sidebar() {
         </div>
         {!collapsed && (
           <span className="text-white font-bold text-lg tracking-tight">
-            Agency<span style={{ color: '#818CF8' }}>Pay</span>
+            Demo<span style={{ color: '#818CF8' }}> CRM</span>
           </span>
         )}
       </div>
