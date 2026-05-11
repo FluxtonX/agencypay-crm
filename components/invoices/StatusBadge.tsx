@@ -12,13 +12,15 @@ const config: Record<InvoiceStatus, { bg: string; text: string; dot: string }> =
 export default function StatusBadge({ status, label }: { status: InvoiceStatus; label?: string }) {
   const c = config[status];
   const display = label ?? status;
+  const isAgncyLabel = typeof display === 'string' && display.toLowerCase().includes('agncypay');
+  const fontSize = isAgncyLabel ? '11px' : 'clamp(11px, 1.2vw, 13px)';
   return (
     <span
       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold"
-      style={{ background: c.bg, color: c.text, fontSize: 'clamp(11px, 1.2vw, 13px)' }}
+      style={{ background: c.bg, color: c.text, fontSize }}
     >
       <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: c.dot }} />
-      <span style={{ display: 'inline-block', maxWidth: '9rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <span style={{ display: 'inline-block', maxWidth: isAgncyLabel ? '7rem' : '9rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {display}
       </span>
     </span>
