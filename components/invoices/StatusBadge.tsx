@@ -9,13 +9,18 @@ const config: Record<InvoiceStatus, { bg: string; text: string; dot: string }> =
   Unpaid:  { bg: '#DBEAFE', text: '#1E40AF', dot: '#3B82F6' },
 };
 
-export default function StatusBadge({ status }: { status: InvoiceStatus }) {
+export default function StatusBadge({ status, label }: { status: InvoiceStatus; label?: string }) {
   const c = config[status];
+  const display = label ?? status;
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold"
-      style={{ background: c.bg, color: c.text }}>
-      <span className="w-1.5 h-1.5 rounded-full" style={{ background: c.dot }} />
-      {status}
+    <span
+      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold"
+      style={{ background: c.bg, color: c.text, fontSize: 'clamp(11px, 1.2vw, 13px)' }}
+    >
+      <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: c.dot }} />
+      <span style={{ display: 'inline-block', maxWidth: '9rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        {display}
+      </span>
     </span>
   );
 }

@@ -85,7 +85,12 @@ export default function InvoiceTable({ invoices, loading }: InvoiceTableProps) {
                   className="invoice-row"
                   style={{ animationDelay: `${idx * 30}ms` }}
                 >
-                  <td className="px-4 py-3"><StatusBadge status={inv.status} /></td>
+                  <td className="px-4 py-3">
+                    <StatusBadge
+                      status={inv.status}
+                      label={inv.status === 'Paid' ? 'Pay with agncypay' : undefined}
+                    />
+                  </td>
                   <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{inv.type}</td>
                   <td className="px-4 py-3 font-mono text-indigo-600 font-semibold">#{inv.invoiceNumber}</td>
                   <td className="px-4 py-3 text-slate-500 whitespace-nowrap">{inv.created}</td>
